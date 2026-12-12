@@ -126,18 +126,53 @@
     <details><summary>Can college students use the service?</summary><p>Yes. Support can include domain selection, skill planning, project exposure, leadership development and preparation for future career opportunities.</p></details>
   </div>
 </section>
+  
+<div class="contact-card">
+  <form id="enquiryForm">
 
-<section id="contact" class="section contact">
-  <div>
-    <p class="eyebrow">START YOUR JOURNEY</p>
-    <h2>Let's bring clarity to your next decision.</h2>
-    <p>Share your current situation and the career or education decision you are looking to make. We will help you understand the right next steps.</p>
-  </div>
-  <div class="contact-card">
-    <a class="btn primary full" href="https://wa.me/917899300501?text=Hi%20EDUPRINOX%2C%20I%20would%20like%20to%20know%20about%20career%20guidance.">Chat on WhatsApp</a>
-    <a class="btn secondary full" href="mailto:eduprinox.help@gmail.com?subject=EDUPRINOX%20Consultation%20Enquiry">Send an Email</a>
-  </div>
-</section>
+    <input type="text" name="fullName"
+      placeholder="Full Name" required>
+
+    <input type="tel" name="mobile"
+      placeholder="Mobile Number" required>
+
+    <input type="email" name="email"
+      placeholder="Email Address" required>
+
+    <select name="education" required>
+      <option value="">Select Your Education</option>
+      <option>PUC / 12th</option>
+      <option>Diploma</option>
+      <option>Undergraduate</option>
+      <option>Graduate</option>
+      <option>Postgraduate</option>
+      <option>Working Professional</option>
+    </select>
+
+    <select name="interest" required>
+      <option value="">Select Your Area of Interest</option>
+      <option>Artificial Intelligence</option>
+      <option>Data Science & Analytics</option>
+      <option>Generative AI</option>
+      <option>Agentic AI</option>
+      <option>Cloud Computing</option>
+      <option>Software Development</option>
+      <option>Career Guidance</option>
+      <option>Other</option>
+    </select>
+
+    <textarea name="message"
+      placeholder="Tell us about your requirements"></textarea>
+
+    <button type="submit" class="btn primary full">
+      Submit Enquiry
+    </button>
+
+    <p id="formMessage"></p>
+
+  </form>
+</div>
+  
 </main>
 
 <footer>
@@ -147,5 +182,39 @@
   <p>Discover. Decide. Develop.</p>
   <p>© 2026 EDUPRINOX. All rights reserved.</p>
 </footer>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbya5dZlKRPLqdZF_KCsQH9caSSY2MJuYGpWe_pQaD45kGd_QaPpbQGHBh1gn7Ia8Usi/exec";
+
+document.getElementById("enquiryForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const form = this;
+    const button = form.querySelector("button");
+    const message = document.getElementById("formMessage");
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const formData = new URLSearchParams(new FormData(form));
+
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: formData
+        });
+
+        message.textContent = "Thank you! Your enquiry has been submitted.";
+        form.reset();
+
+    } catch (error) {
+        message.textContent = "Something went wrong. Please try again.";
+    }
+
+    button.disabled = false;
+    button.textContent = "Submit Enquiry";
+});
+</script>
 </body>
 </html>
